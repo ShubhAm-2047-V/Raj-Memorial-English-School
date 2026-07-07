@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Raj Memorial English School - An elite K-12 school in Solapur nurturing global leaders, offering academic excellence and state-of-the-art campus facilities.">
+    <title>Raj Memorial English School, Solapur | Academic Excellence</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor-outline" id="cursor-outline"></div>
+    <div class="custom-cursor-dot" id="cursor-dot"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Header / Navigation -->
+    <header class="main-header" id="main-header">
+        <div class="header-container">
+            <a href="#" class="logo-link" id="logo-link">
+                <img src="assets/crest.png" alt="Raj Memorial Crest" class="header-logo" id="header-logo">
+                <div class="logo-text">
+                    <span class="logo-title">RAJ MEMORIAL</span>
+                    <span class="logo-subtitle">ENGLISH SCHOOL</span>
+                </div>
+            </a>
+
+            <!-- Mobile Navigation Toggle -->
+            <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#hero" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="#philosophy" class="nav-link">Heritage</a></li>
+                    <li class="nav-item"><a href="#academics" class="nav-link">Academics</a></li>
+                    <li class="nav-item"><a href="#campus" class="nav-link">Campus</a></li>
+                    <li class="nav-item"><a href="#admissions" class="nav-link">Admissions</a></li>
+                    <li class="nav-item"><a href="#inquiry" class="nav-link button-cta-secondary">Enquire Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Asymmetric Split Layout -->
+    <div class="split-layout">
+
+        <!-- Left Panel: Fixed Visual Canvas -->
+        <div class="split-left">
+            <!-- Layers for Crossfading Backgrounds -->
+            <div class="bg-layer active" id="bg-layer-hero" style="background-image: url('assets/facade.png');"></div>
+            <div class="bg-layer" id="bg-layer-philosophy" style="background-image: url('assets/library.png');"></div>
+            <div class="bg-layer" id="bg-layer-academics" style="background-image: url('assets/lab.png');"></div>
+            <div class="bg-layer" id="bg-layer-campus" style="background-image: url('assets/library.png');"></div>
+            <div class="bg-layer" id="bg-layer-admissions" style="background-image: url('assets/facade.png');"></div>
+            <div class="bg-layer" id="bg-layer-inquiry" style="background-image: url('assets/lab.png');"></div>
+
+            <div class="split-left-overlay"></div>
+            
+            <!-- Spark particles canvas -->
+            <canvas id="left-pane-sparks" class="sparks-canvas"></canvas>
+            
+            <!-- Floating Brand Frame -->
+            <div class="left-brand-card tilt-hover">
+                <div class="brand-card-glow"></div>
+                <img src="assets/crest.png" alt="Raj Memorial Crest Emblem" class="left-crest">
+                <h2 class="left-brand-title text-gold">RAJ MEMORIAL</h2>
+                <p class="left-brand-subtitle">ENGLISH SCHOOL</p>
+                <div class="left-brand-divider"></div>
+                <p class="left-brand-tagline">KNOWLEDGE IS POWER</p>
+            </div>
+
+            <!-- Vertical Progress Dot Timeline -->
+            <div class="vertical-timeline-nav">
+                <div class="timeline-nav-line">
+                    <div class="timeline-nav-progress" id="nav-progress-bar"></div>
+                </div>
+                <a href="#hero" class="timeline-nav-dot active" data-section="hero" aria-label="Home"><span
+                        class="nav-dot-tooltip">Home</span></a>
+                <a href="#philosophy" class="timeline-nav-dot" data-section="philosophy" aria-label="Heritage"><span
+                        class="nav-dot-tooltip">Heritage</span></a>
+                <a href="#academics" class="timeline-nav-dot" data-section="academics" aria-label="Academics"><span
+                        class="nav-dot-tooltip">Academics</span></a>
+                <a href="#campus" class="timeline-nav-dot" data-section="campus" aria-label="Campus"><span
+                        class="nav-dot-tooltip">Campus</span></a>
+                <a href="#admissions" class="timeline-nav-dot" data-section="admissions" aria-label="Admissions"><span
+                        class="nav-dot-tooltip">Admissions</span></a>
+                <a href="#inquiry" class="timeline-nav-dot" data-section="inquiry" aria-label="Inquiry"><span
+                        class="nav-dot-tooltip">Inquiry</span></a>
+            </div>
+        </div>
+
+        <!-- Right Panel: Scrollable Content -->
+        <div class="split-right" id="split-right-pane">
+
+            <!-- Hero Section -->
+            <section class="hero-section" id="hero">
+                <div class="hero-container">
+                    <h1 class="hero-title animate-fade-in-up">
+                        Nurturing Minds.<br>
+                        <span class="text-gold">Inspiring Legacy.</span>
+                    </h1>
+                    <p class="hero-subtitle animate-fade-in-up" style="animation-delay: 0.2s;">
+                        Welcome to Raj Memorial English School, where academic rigour, character building, and creative
+                        leadership converge to form the pioneers of tomorrow.
+                    </p>
+                    <div class="hero-ctas animate-fade-in-up" style="animation-delay: 0.4s;">
+                        <a href="#admissions" class="button-cta-primary btn-magnetic" id="btn-hero-explore">Begin Your Journey</a>
+                        <a href="#inquiry" class="button-cta-secondary btn-magnetic" id="btn-hero-prospectus">Request Prospectus</a>
+                    </div>
+
+                    <!-- Floating Stats Bar -->
+                    <div class="hero-stats-bar animate-fade-in-up" style="animation-delay: 0.6s;">
+                        <div class="stat-card">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Higher Ed Placements</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-card">
+                            <span class="stat-number">8:1</span>
+                            <span class="stat-label">Student to Faculty Ratio</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-card">
+                            <span class="stat-number">40+</span>
+                            <span class="stat-label">Advanced Modules</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Philosophy Section -->
+            <section class="philosophy-section" id="philosophy">
+                <div class="section-container">
+                    <div class="philosophy-grid">
+
+                        <!-- Head of School Quote (Left) -->
+                        <div class="philosophy-quote-wrapper reveal-scroll">
+                            <span class="quote-mark">“</span>
+                            <h2 class="philosophy-quote-text">
+                                At Raj Memorial, we believe education is not merely the delivery of a syllabus, but the
+                                refining of a soul. We cultivate character, vision, and depth.
+                            </h2>
+                            <div class="philosophy-author">
+                                <span class="author-name">Dr. Evelyn Sterling-Vance</span>
+                                <span class="author-title">Head of Academy, Oxon.</span>
+                            </div>
+                        </div>
+
+                        <!-- Pillars of Excellence (Right) -->
+                        <div class="philosophy-pillars reveal-scroll">
+                            <span class="section-pre-title text-gold">OUR FOUNDING CHARTER</span>
+                            <h3 class="section-title text-white">The Pillars of Raj Memorial</h3>
+                            <p class="section-desc">
+                                Our curriculum stands upon four fundamental tenets, engineered to foster critical
+                                intellect and global awareness in a modernizing world.
+                            </p>
+
+                            <div class="pillars-accordion">
+                                <!-- Pillar 1 -->
+                                <div class="pillar-item active" id="pillar-intellect">
+                                    <div class="pillar-header">
+                                        <span class="pillar-number">01</span>
+                                        <h4 class="pillar-title">Uncompromising Intellect</h4>
+                                        <svg viewBox="0 0 24 24" fill="none" class="pillar-arrow">
+                                            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                    </div>
+                                    <div class="pillar-content">
+                                        <p>An environment that challenges assumptions, rewards curiosity, and demands
+                                            analytical depth across sciences, letters, and global histories.</p>
+                                    </div>
+                                </div>
+                                <!-- Pillar 2 -->
+                                <div class="pillar-item" id="pillar-ethics">
+                                    <div class="pillar-header">
+                                        <span class="pillar-number">02</span>
+                                        <h4 class="pillar-title">Aristocratic Integrity</h4>
+                                        <svg viewBox="0 0 24 24" fill="none" class="pillar-arrow">
+                                            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                    </div>
+                                    <div class="pillar-content">
+                                        <p>Instilling a high moral compass, self-governance, and responsibility towards
+                                            society through mentorship and deep community leadership.</p>
+                                    </div>
+                                </div>
+                                <!-- Pillar 3 -->
+                                <div class="pillar-item" id="pillar-innovation">
+                                    <div class="pillar-header">
+                                        <span class="pillar-number">03</span>
+                                        <h4 class="pillar-title">Visionary Leadership</h4>
+                                        <svg viewBox="0 0 24 24" fill="none" class="pillar-arrow">
+                                            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                    </div>
+                                    <div class="pillar-content">
+                                        <p>Encouraging entrepreneurial thinking, public speaking mastery, and strategic
+                                            collaborative problem-solving for dynamic global challenges.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academics Section -->
+            <section class="academics-section" id="academics">
+                <div class="section-container">
+                    <div class="center-title reveal-scroll">
+                        <span class="section-pre-title text-gold">EDUCATIONAL SPECTRUM</span>
+                        <h2 class="section-title text-purple">Academic Paths of Distinction</h2>
+                        <p class="section-desc max-w-2xl">
+                            Our pathways are meticulously tailored to foster deep inquiry and high achievement at every
+                            developmental tier.
+                        </p>
+                    </div>
+
+                    <!-- Unique Curriculum Wheel Widget -->
+                    <div class="curriculum-wheel-wrapper reveal-scroll">
+                        <div class="wheel-control-pane">
+                            <div class="wheel-outer-ring">
+                                <div class="wheel-dial" id="wheel-dial" role="tablist">
+                                    <div class="wheel-crest-center">
+                                        <img src="assets/crest.png" alt="Mini Emblem">
+                                    </div>
+                                    <!-- Rotating Buttons -->
+                                    <button class="wheel-node active" id="wheel-node-early" data-index="0" role="tab"
+                                        aria-selected="true" aria-controls="wheel-card-early">
+                                        <span class="node-label">Early Years</span>
+                                    </button>
+                                    <button class="wheel-node" id="wheel-node-primary" data-index="1" role="tab"
+                                        aria-selected="false" aria-controls="wheel-card-primary">
+                                        <span class="node-label">Primary</span>
+                                    </button>
+                                    <button class="wheel-node" id="wheel-node-middle" data-index="2" role="tab"
+                                        aria-selected="false" aria-controls="wheel-card-middle">
+                                        <span class="node-label">Middle</span>
+                                    </button>
+                                    <button class="wheel-node" id="wheel-node-senior" data-index="3" role="tab"
+                                        aria-selected="false" aria-controls="wheel-card-senior">
+                                        <span class="node-label">Senior</span>
+                                    </button>
+                                </div>
+                                <div class="wheel-orbit-decor"></div>
+                                <div class="wheel-orbit-decor-outer"></div>
+                            </div>
+                        </div>
+
+                        <!-- Changing Detail Panels -->
+                        <div class="wheel-details-pane">
+                            <!-- Card 0 -->
+                            <div class="wheel-details-card active" id="wheel-card-early" role="tabpanel"
+                                aria-labelledby="wheel-node-early">
+                                <span class="tab-badge">Ages 4 - 7</span>
+                                <h3 class="tab-heading">Nurturing Wonder & Inquiry</h3>
+                                <p class="tab-text">
+                                    Our early education system emphasizes multilingual immersion, spatial logic, and
+                                    natural exploration, ensuring that raw curiosity forms a robust basis for
+                                    mathematical and lexical literacy.
+                                </p>
+                                <ul class="tab-highlights">
+                                    <li>Bilingual English & French Immersion</li>
+                                    <li>Reggio Emilia & Montessori hybrid design</li>
+                                    <li>Early coding and algorithmic logic games</li>
+                                </ul>
+                            </div>
+
+                            <!-- Card 1 -->
+                            <div class="wheel-details-card" id="wheel-card-primary" role="tabpanel"
+                                aria-labelledby="wheel-node-primary">
+                                <span class="tab-badge">Ages 8 - 11</span>
+                                <h3 class="tab-heading">Formulating Disciplined Inquiry</h3>
+                                <p class="tab-text">
+                                    A transition toward structural sciences, creative literature, and classical history.
+                                    Students begin rigorous scientific experimentation and mathematical modeling
+                                    alongside fine arts.
+                                </p>
+                                <ul class="tab-highlights">
+                                    <li>Singapore Math & Advanced Science modules</li>
+                                    <li>Creative writing and classical logic training</li>
+                                    <li>Mandatory violin or piano classical music training</li>
+                                </ul>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="wheel-details-card" id="wheel-card-middle" role="tabpanel"
+                                aria-labelledby="wheel-node-middle">
+                                <span class="tab-badge">Ages 12 - 14</span>
+                                <h3 class="tab-heading">Developing Analytical Mastery</h3>
+                                <p class="tab-text">
+                                    Middle schoolers engage in intensive interdisciplinary research. We introduce
+                                    comparative economics, engineering basics, and philosophical debate structures.
+                                </p>
+                                <ul class="tab-highlights">
+                                    <li>Structured forensics and mock parliament debates</li>
+                                    <li>Physics, Chemistry, and Biological laboratory tracks</li>
+                                    <li>Introduction to Latin & Classical Greek</li>
+                                </ul>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="wheel-details-card" id="wheel-card-senior" role="tabpanel"
+                                aria-labelledby="wheel-node-senior">
+                                <span class="tab-badge">Ages 15 - 18</span>
+                                <h3 class="tab-heading">Pioneering Elite Frontiers</h3>
+                                <p class="tab-text">
+                                    A university-level experience that combines the International Baccalaureate (IB) and
+                                    Advanced Placement (AP) frameworks. Mentors guide research theses, corporate
+                                    apprenticeships, and global leadership forums.
+                                </p>
+                                <ul class="tab-highlights">
+                                    <li>35+ AP and IB Diploma subjects available</li>
+                                    <li>One-on-one Ivy League university advisory</li>
+                                    <li>Independent Capstone Research Thesis requirement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Campus & Facilities -->
+            <section class="campus-section" id="campus">
+                <div class="section-container">
+                    <div class="campus-header-flex reveal-scroll">
+                        <div>
+                            <span class="section-pre-title text-gold">THE CAMPUS HARMONY</span>
+                            <h2 class="section-title text-white">An Environment Formed for Greatness</h2>
+                        </div>
+                        <p class="section-desc max-w-md text-light">
+                            Nestled in a serene estate, our state-of-the-art facilities blend historic architectural
+                            grandeur with high-technology modern spaces.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Gallery Grid -->
+                    <div class="gallery-grid reveal-scroll">
+                        <!-- Item 1 -->
+                        <div class="gallery-item item-large cursor-pointer" data-img="assets/library.png"
+                            data-title="The Sterling Library"
+                            data-desc="Housing over 50,000 physical volumes, manuscript archives, and interactive digital research terminals in a classic oak-paneled neoclassical space.">
+                            <div class="gallery-img" style="background-image: url('assets/library.png');"></div>
+                            <div class="gallery-overlay"></div>
+                            <div class="gallery-info">
+                                <span class="gallery-category">ACADEMICS</span>
+                                <h3 class="gallery-item-title">The Sterling Library</h3>
+                                <span class="gallery-explore-link">Explore Space
+                                    <svg viewBox="0 0 24 24" fill="none" class="explore-arrow">
+                                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor"
+                                            stroke-width="2" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="gallery-item cursor-pointer" data-img="assets/lab.png"
+                            data-title="Innovation & Robotics Labs"
+                            data-desc="Fitted with advanced spectrometers, 3D printing farms, and university-grade molecular diagnostics machinery.">
+                            <div class="gallery-img" style="background-image: url('assets/lab.png');"></div>
+                            <div class="gallery-overlay"></div>
+                            <div class="gallery-info">
+                                <span class="gallery-category">TECHNOLOGY</span>
+                                <h3 class="gallery-item-title">Robotics & Bio-Labs</h3>
+                                <span class="gallery-explore-link">Explore Space</span>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="gallery-item cursor-pointer" data-img="assets/facade.png"
+                            data-title="The Neoclassical Quad"
+                            data-desc="The central historic landmark of the school, functioning as an open-air forum and hosting formal assemblies and graduation ceremonies.">
+                            <div class="gallery-img" style="background-image: url('assets/facade.png');"></div>
+                            <div class="gallery-overlay"></div>
+                            <div class="gallery-info">
+                                <span class="gallery-category">ARCHITECTURE</span>
+                                <h3 class="gallery-item-title">The Neoclassical Quad</h3>
+                                <span class="gallery-explore-link">Explore Space</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admissions Hub & Tuition Estimator -->
+            <section class="admissions-section" id="admissions">
+                <!-- Glassmorphic Glowing Background Orbs -->
+                <div class="glass-glowing-orb orb-purple"></div>
+                <div class="glass-glowing-orb orb-gold"></div>
+                <div class="section-container">
+                    <div class="center-title reveal-scroll">
+                        <span class="section-pre-title text-gold">JOIN THE ACADEMY</span>
+                        <h2 class="section-title text-purple">Admissions & Enrollment Portal</h2>
+                        <p class="section-desc max-w-2xl">
+                            Raj Memorial English School welcomes applications from students who show significant
+                            promise, intellectual vigor, and academic integrity.
+                        </p>
+                    </div>
+
+                    <div class="admissions-grid">
+
+                        <!-- Admissions Timeline (Left) -->
+                        <div class="admissions-steps reveal-scroll">
+                            <h3 class="admissions-subheading text-purple">Enrollment Milestones</h3>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-badge">01</div>
+                                    <div class="timeline-panel">
+                                        <h4 class="timeline-title">Inquiry & Dossier Creation</h4>
+                                        <p>Submit your formal inquiry below. Our admissions counsel will contact you to
+                                            curate your candidate dossier.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-badge">02</div>
+                                    <div class="timeline-panel">
+                                        <h4 class="timeline-title">Assessment & Seminars</h4>
+                                        <p>Candidates undertake custom analytical writing, science challenges, and
+                                            interactive peer problem-solving seminars.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-badge">03</div>
+                                    <div class="timeline-panel">
+                                        <h4 class="timeline-title">Headmaster Interview</h4>
+                                        <p>A personal meeting between the candidate, parents, and members of the board
+                                            to assess philosophical alignment.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Tuition Estimator (Right) -->
+                        <div class="tuition-calculator-card reveal-scroll tilt-hover">
+                            <div class="calculator-header">
+                                <h3 class="calculator-title text-white">Tuition & Fee Estimator</h3>
+                                <p class="calculator-subtitle">Estimate investment breakdown for the academic year.</p>
+                            </div>
+
+                            <form class="calculator-form" id="tuition-calculator-form">
+                                <!-- Grade selection -->
+                                <div class="calc-group">
+                                    <label class="calc-label text-gold">Select Academic Tier</label>
+                                    <div class="calc-radio-group">
+                                        <label class="calc-radio-btn">
+                                            <input type="radio" name="calc-tier" value="early" checked id="tier-early">
+                                            <span>Early Academy</span>
+                                        </label>
+                                        <label class="calc-radio-btn">
+                                            <input type="radio" name="calc-tier" value="primary" id="tier-primary">
+                                            <span>Primary School</span>
+                                        </label>
+                                        <label class="calc-radio-btn">
+                                            <input type="radio" name="calc-tier" value="middle" id="tier-middle">
+                                            <span>Middle School</span>
+                                        </label>
+                                        <label class="calc-radio-btn">
+                                            <input type="radio" name="calc-tier" value="senior" id="tier-senior">
+                                            <span>Senior College</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Boarding option -->
+                                <div class="calc-group">
+                                    <label class="calc-label text-gold">Residency Status</label>
+                                    <select class="calc-select" name="calc-residency" id="calc-residency"
+                                        aria-label="Select residency status">
+                                        <option value="day">Day Student (Commuter)</option>
+                                        <option value="weekday">Weekday Boarding (5 Days)</option>
+                                        <option value="full">Full Boarding (7 Days - Elite Residence)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Interactive breakdown display -->
+                                <div class="fee-breakdown-card">
+                                    <h4 class="breakdown-title">Estimated Annual Breakdown</h4>
+                                    <div class="breakdown-line">
+                                        <span>Tuition Fees</span>
+                                        <span class="price-val" id="breakdown-tuition">$28,000</span>
+                                    </div>
+                                    <div class="breakdown-line">
+                                        <span>Residence & Dining</span>
+                                        <span class="price-val" id="breakdown-residence">$0</span>
+                                    </div>
+                                    <div class="breakdown-line">
+                                        <span>Technology & Labs</span>
+                                        <span class="price-val" id="breakdown-tech">$2,500</span>
+                                    </div>
+                                    <div class="breakdown-total">
+                                        <span>Total Investment</span>
+                                        <span class="price-val total-gold" id="breakdown-total">$30,500</span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section class="testimonials-section">
+                <div class="section-container reveal-scroll">
+                    <div class="testimonials-slider-container">
+                        <button class="slider-btn prev-btn" id="testimonial-prev" aria-label="Previous Testimonial">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M15 19L8 12L15 5" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+
+                        <div class="testimonials-wrapper">
+                            <!-- Testimonial 1 -->
+                            <div class="testimonial-card active" id="testimonial-1">
+                                <p class="testimonial-quote">
+                                    "The academic challenge at Raj Memorial forced me to look beyond rote answers and
+                                    ask the harder questions. By the time I arrived at university, I realized Raj
+                                    Memorial's classrooms had already given me the tools of a seasoned researcher."
+                                </p>
+                                <div class="testimonial-meta">
+                                    <span class="testimonial-name">Arthur Pendelton</span>
+                                    <span class="testimonial-label">Alumnus, Class of 2023 | Harvard Economics</span>
+                                </div>
+                            </div>
+
+                            <!-- Testimonial 2 -->
+                            <div class="testimonial-card" id="testimonial-2">
+                                <p class="testimonial-quote">
+                                    "We looked across the region for a school that understood both discipline and
+                                    individual academic excellence. Raj Memorial English School has exceeded every hope
+                                    for our daughter's intellectual growth."
+                                </p>
+                                <div class="testimonial-meta">
+                                    <span class="testimonial-name">Baroness Charlotte von Westrich</span>
+                                    <span class="testimonial-label">Parent of Grade 11 Boarding Student</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="slider-btn next-btn" id="testimonial-next" aria-label="Next Testimonial">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inquiry Portal Form Section -->
+            <section class="inquiry-section" id="inquiry">
+                <div class="section-container">
+                    <div class="inquiry-box reveal-scroll tilt-hover">
+                        <div class="inquiry-text-side">
+                            <span class="section-pre-title text-gold">INITIATE AN INQUIRY</span>
+                            <h2 class="inquiry-heading">The First Step to Legacy</h2>
+                            <p class="inquiry-p">
+                                Let us guide you on formatting your student's future. Submit this brief inquiry, and our
+                                personal relations officer will arrange a private campus tour and dossier interview.
+                            </p>
+                            <div class="contact-details">
+                                <div class="contact-line">
+                                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none">
+                                        <path d="M3 5H11M11 5V19M11 5H21M3 19H21" stroke="currentColor"
+                                            stroke-width="2" />
+                                    </svg>
+                                    <span>Raj Memorial Campus, Solapur, Maharashtra, India</span>
+                                </div>
+                                <div class="contact-line">
+                                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none">
+                                        <path d="M3 5H21V19H3V5Z" stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    <span>admissions@rajmemorialschool.org</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="inquiry-form-side">
+                            <form class="inquiry-form" id="main-inquiry-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="parent-name" class="form-label">Parent / Guardian Name</label>
+                                        <input type="text" id="parent-name" class="form-input"
+                                            placeholder="e.g. Eleanor Vance" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="student-name" class="form-label">Student Full Name</label>
+                                        <input type="text" id="student-name" class="form-input"
+                                            placeholder="e.g. Julian Vance" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="parent-email" class="form-label">Email Address</label>
+                                        <input type="email" id="parent-email" class="form-input"
+                                            placeholder="e.g. eleanor@vanceestate.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="parent-phone" class="form-label">Phone Number</label>
+                                        <input type="tel" id="parent-phone" class="form-input"
+                                            placeholder="e.g. +44 20 7946 0958" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="interest-tier" class="form-label">Academic Tier of Interest</label>
+                                    <select id="interest-tier" class="form-input"
+                                        aria-label="Select academic tier of interest">
+                                        <option value="early">Early Academy (Ages 4-7)</option>
+                                        <option value="primary">Primary School (Ages 8-11)</option>
+                                        <option value="middle">Middle School (Ages 12-14)</option>
+                                        <option value="senior">Senior College (Ages 15-18)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="inquiry-message" class="form-label">Aspirations & Candidate
+                                        Notes</label>
+                                    <textarea id="inquiry-message" rows="4" class="form-input"
+                                        placeholder="Tell us about the candidate's core interest, skills, or sports."></textarea>
+                                </div>
+
+                                <button type="submit" class="button-cta-primary full-width" id="btn-submit-inquiry">
+                                    Submit Formal Inquiry
+                                    <span class="btn-shine"></span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="main-footer">
+                <div class="footer-container">
+                    <div class="footer-grid">
+
+                        <!-- Left brand info -->
+                        <div class="footer-brand">
+                            <a href="#" class="logo-link">
+                                <img src="assets/crest.png" alt="Raj Memorial Crest Gold" class="footer-logo">
+                                <div class="logo-text text-white">
+                                    <span class="logo-title text-gold">RAJ MEMORIAL</span>
+                                    <span class="logo-subtitle text-white">ENGLISH SCHOOL</span>
+                                </div>
+                            </a>
+                            <p class="footer-motto">
+                                Nurturing intellectual majesty, cultural depth, and academic vision in Solapur.
+                            </p>
+                        </div>
+
+                        <!-- Quick links -->
+                        <div class="footer-links-col">
+                            <h4 class="footer-col-title text-gold">Institutional</h4>
+                            <ul class="footer-links-list">
+                                <li><a href="#philosophy">Our Heritage</a></li>
+                                <li><a href="#academics">Curriculum Spectrum</a></li>
+                                <li><a href="#campus">Campus Spaces</a></li>
+                                <li><a href="#admissions">Admissions Process</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Legal links -->
+                        <div class="footer-links-col">
+                            <h4 class="footer-col-title text-gold">Governance</h4>
+                            <ul class="footer-links-list">
+                                <li><a href="#">Academic Board</a></li>
+                                <li><a href="#">Trust Policies</a></li>
+                                <li><a href="#">Financial Disclosure</a></li>
+                                <li><a href="#">Ofsted Report</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Newsletter -->
+                        <div class="footer-newsletter">
+                            <h4 class="footer-col-title text-gold">The Raj Memorial Bulletin</h4>
+                            <p class="newsletter-sub">Subscribe to receive institutional updates, academic lectures, and
+                                symposium schedule briefings.</p>
+                            <form class="newsletter-form" id="newsletter-form">
+                                <input type="email" class="newsletter-input" placeholder="your.name@estate.com" required
+                                    aria-label="Newsletter email address">
+                                <button type="submit" class="newsletter-btn" aria-label="Subscribe to newsletter">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor"
+                                            stroke-width="2" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom footer -->
+                    <div class="footer-bottom">
+                        <span class="copyright-text">&copy; 2026 Raj Memorial English School. All Rights Reserved.
+                            Solapur Trust Registered Institution.</span>
+                        <div class="footer-socials">
+                            <a href="#" aria-label="Instagram">
+                                <svg class="social-icon" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15ZM17.25 5.5C17.25 6.05 16.8 6.5 16.25 6.5C15.7 6.5 15.25 6.05 15.25 5.5C15.25 4.95 15.7 4.5 16.25 4.5C16.8 4.5 17.25 4.95 17.25 5.5Z"
+                                        fill="currentColor" />
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="LinkedIn">
+                                <svg class="social-icon" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.8v8.37h2.8v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77"
+                                        fill="currentColor" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">&times;</button>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-image" id="lightbox-img">
+            <div class="lightbox-caption">
+                <h4 class="lightbox-title text-gold" id="lightbox-title">Title</h4>
+                <p class="lightbox-desc" id="lightbox-desc">Description</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="success-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="success-modal-card">
+            <div class="success-crest-wrapper">
+                <img src="assets/crest.png" alt="Raj Memorial Gold Crest" class="success-crest">
+            </div>
+            <h3 class="success-title text-gold">Dossier Initialized</h3>
+            <p class="success-message">
+                Thank you. A registration packet has been queued for candidate <strong
+                    id="success-candidate-name"></strong>. Your admissions liaison will reach out to <strong
+                    id="success-email"></strong> within 24 hours.
+            </p>
+            <button class="button-cta-primary" id="success-close-btn">Return to Portal</button>
+        </div>
+    </div>
+
+    <!-- Javascript Link -->
+    <script src="app.js"></script>
+</body>
+
+</html>
