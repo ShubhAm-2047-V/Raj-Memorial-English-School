@@ -11,41 +11,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const cursorOutline = document.getElementById('cursor-outline');
 
     if (cursorDot && cursorOutline && window.innerWidth > 768) {
-        let mouseX = 0, mouseY = 0;
-        let outlineX = 0, outlineY = 0;
-        let cursorVisible = false;
-
-        // Hide custom cursor until first movement
-        cursorDot.style.opacity = '0';
-        cursorOutline.style.opacity = '0';
-
         window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
+            const posX = e.clientX;
+            const posY = e.clientY;
 
-            if (!cursorVisible) {
-                cursorDot.style.opacity = '1';
-                cursorOutline.style.opacity = '1';
-                cursorVisible = true;
-            }
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
 
-            // GPU Accelerated translate3d for instant center dot positioning
-            cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 250, fill: "forwards" });
         });
-
-        const updateCursorOutline = () => {
-            if (cursorVisible) {
-                // High-performance physics LERP (Linear Interpolation)
-                outlineX += (mouseX - outlineX) * 0.16;
-                outlineY += (mouseY - outlineY) * 0.16;
-
-                // GPU Accelerated translate3d for outline following (zero layout reflows)
-                cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
-            }
-            requestAnimationFrame(updateCursorOutline);
-        };
-        requestAnimationFrame(updateCursorOutline);
-    }
 
         const interactiveElements = document.querySelectorAll('a, button, select, input, .cursor-pointer, .wheel-node');
         interactiveElements.forEach(el => {
@@ -598,12 +575,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const angleX = -(y - yc) / 15;
             const angleY = (x - xc) / 15;
             
-            card.style.transition = 'none'; // Clear transition during manual coordinate updates
             card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale3d(1.03, 1.03, 1.03)`;
         });
         
         card.addEventListener('mouseleave', () => {
-            card.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)'; // Restore smooth return animation
             card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
         });
     });
@@ -617,12 +592,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const x = e.clientX - rect.left - (rect.width / 2);
             const y = e.clientY - rect.top - (rect.height / 2);
             
-            btn.style.transition = 'transform 0.05s linear'; // Minimal transition for cushioned tracking
             btn.style.transform = `translate(${x * 0.35}px, ${y * 0.35}px) scale(1.03)`;
         });
         
         btn.addEventListener('mouseleave', () => {
-            btn.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)';
             btn.style.transform = `translate(0px, 0px) scale(1)`;
         });
     });
