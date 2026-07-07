@@ -2073,12 +2073,58 @@ textarea.form-input {
         width: 100%;
         height: auto;
         overflow-y: visible;
-        padding-top: 60px;
-        /* Clear mobile menu */
+        padding-top: 0; /* Let hero section padding clear header */
     }
 
     section {
-        padding: 6rem 2rem;
+        padding: 7rem 1.5rem 4rem 1.5rem;
+        scroll-margin-top: 90px;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 8rem 1.5rem 4rem 1.5rem;
+    }
+
+    /* Premium Compact Header for Mobile */
+    .main-header {
+        top: 10px;
+        width: calc(100% - 24px);
+        border-radius: 14px;
+    }
+
+    .main-header.scrolled {
+        top: 10px;
+        width: calc(100% - 16px);
+    }
+
+    .main-header.header-hidden {
+        transform: translate(-50%, -150px) !important;
+    }
+
+    .header-container {
+        padding: 0.6rem 1.2rem;
+    }
+
+    .main-header.scrolled .header-container {
+        padding: 0.5rem 1.2rem;
+    }
+
+    .header-logo {
+        height: 34px;
+    }
+
+    .logo-title {
+        font-size: 1rem;
+    }
+
+    .logo-subtitle {
+        font-size: 0.58rem;
+    }
+
+    /* Section layout refinements */
+    .philosophy-grid {
+        gap: 3.5rem;
     }
 
     .curriculum-wheel-wrapper {
@@ -2133,6 +2179,45 @@ textarea.form-input {
     .wheel-details-card.active {
         display: block;
         transform: none;
+    }
+
+    /* Form & Calculator Spacing Polish */
+    .calculator-header {
+        padding: 1.8rem 1.5rem;
+    }
+
+    .calculator-form {
+        padding: 2rem 1.5rem;
+    }
+
+    .fee-breakdown-card {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .breakdown-line span:first-child {
+        flex: 1;
+        padding-right: 10px;
+    }
+
+    .breakdown-line span:last-child {
+        flex-shrink: 0;
+    }
+
+    .inquiry-text-side {
+        padding: 3rem 1.5rem;
+    }
+
+    .inquiry-form-side {
+        padding: 3rem 1.5rem;
+    }
+
+    .contact-line {
+        align-items: flex-start;
+    }
+
+    .contact-icon {
+        flex-shrink: 0;
+        margin-top: 0.25rem;
     }
 
     .footer-grid {
@@ -2203,6 +2288,18 @@ textarea.form-input {
     .stat-divider {
         width: 60px;
         height: 1px;
+    }
+
+    .philosophy-quote-text {
+        font-size: 1.35rem;
+        line-height: 1.55;
+        margin-bottom: 1.5rem;
+    }
+
+    .quote-mark {
+        font-size: 5rem;
+        top: -2.5rem;
+        left: -1rem;
     }
 
     .form-row {

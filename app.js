@@ -55,6 +55,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const bgLayers = document.querySelectorAll('.bg-layer');
     const timelineDots = document.querySelectorAll('.timeline-nav-dot');
 
+    let lastScrollTop = 0;
+
     const handleScroll = (scrollTop, scrollHeight, clientHeight) => {
         // Scroll progress bar update
         const docHeight = scrollHeight - clientHeight;
@@ -63,14 +65,33 @@ document.addEventListener('DOMContentLoaded', () => {
             progressBar.style.width = `${scrollPercent}%`;
         }
 
-        // Header sticky styling
+        // Header sticky & auto-hide on scroll
         if (header) {
             if (scrollTop > 50) {
                 header.classList.add('scrolled');
             } else {
                 header.classList.remove('scrolled');
             }
+
+            // Smart Auto-Hide Header on mobile/tablet (max-width: 1024px)
+            if (window.innerWidth <= 1024) {
+                const navToggleEl = document.getElementById('mobile-nav-toggle');
+                const isMenuOpen = navToggleEl && navToggleEl.classList.contains('active');
+                
+                if (scrollTop > lastScrollTop && scrollTop > 120 && !isMenuOpen) {
+                    // Scrolling down: hide header
+                    header.classList.add('header-hidden');
+                } else if (scrollTop < lastScrollTop) {
+                    // Scrolling up: show header
+                    header.classList.remove('header-hidden');
+                }
+            } else {
+                // Ensure header is always visible on desktop
+                header.classList.remove('header-hidden');
+            }
         }
+        
+        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // Prevent negative scroll values on mobile elastic bounce
     };
 
     /* =========================================================
