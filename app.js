@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const handleScroll = (scrollTop, scrollHeight, clientHeight) => {
         // Scroll progress bar update
         const docHeight = scrollHeight - clientHeight;
-        const scrollPercent = (scrollTop / docHeight) * 100;
+        const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
         if (progressBar) {
             progressBar.style.width = `${scrollPercent}%`;
         }
@@ -73,16 +73,64 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Scroll listener mapping (Desktop vs Mobile check)
-    if (window.innerWidth > 1024 && rightPane) {
-        rightPane.addEventListener('scroll', () => {
-            handleScroll(rightPane.scrollTop, rightPane.scrollHeight, rightPane.clientHeight);
-        });
-    } else {
-        window.addEventListener('scroll', () => {
-            handleScroll(window.scrollY, document.documentElement.scrollHeight, window.innerHeight);
+    /* =========================================================
+       2B. LENIS SMOOTH SCROLL (144FPS BUTTERY SMOOTH INITIALIZATION)
+       ========================================================= */
+    let lenis = null;
+
+    function setupSmoothScroll() {
+        if (lenis) {
+            lenis.destroy();
+            lenis = null;
+        }
+
+        const isDesktop = window.innerWidth > 1024;
+
+        if (isDesktop && rightPane) {
+            lenis = new Lenis({
+                wrapper: rightPane,
+                content: rightPane,
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // premium exponential easing
+                orientation: 'vertical',
+                gestureOrientation: 'vertical',
+                smoothWheel: true,
+                wheelMultiplier: 1.1, // optimized response for high-refresh screens (144Hz+)
+                lerp: 0.08, // softer interpolation for liquid smoothness
+                autoRaf: true
+            });
+        } else {
+            lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                orientation: 'vertical',
+                gestureOrientation: 'vertical',
+                smoothWheel: true,
+                wheelMultiplier: 1.1,
+                lerp: 0.08,
+                autoRaf: true
+            });
+        }
+
+        // Connect scroll observer
+        lenis.on('scroll', () => {
+            if (window.innerWidth > 1024 && rightPane) {
+                handleScroll(rightPane.scrollTop, rightPane.scrollHeight, rightPane.clientHeight);
+            } else {
+                handleScroll(window.scrollY, document.documentElement.scrollHeight, window.innerHeight);
+            }
         });
     }
+
+    setupSmoothScroll();
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            setupSmoothScroll();
+        }, 250);
+    });
 
     /* =========================================================
        3. MOBILE NAVIGATION DRAWER
@@ -458,7 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sectionElements.forEach(sec => sectionObserver.observe(sec));
 
-    // Smooth scroll triggers for navigation menu items and left panel timeline dots
+    // Smooth scroll triggers for navigation menu items and left panel timeline dots (integrated with Lenis)
     const scrollLinks = document.querySelectorAll('.nav-link, .timeline-nav-dot');
     scrollLinks.forEach(link => {
         link.addEventListener('click', (e) => {
@@ -467,16 +515,25 @@ document.addEventListener('DOMContentLoaded', () => {
             if (targetId === '#' || !targetId) return;
             const targetSection = document.querySelector(targetId);
             if (targetSection) {
-                if (window.innerWidth > 1024 && rightPane) {
-                    rightPane.scrollTo({
-                        top: targetSection.offsetTop,
-                        behavior: 'smooth'
+                if (lenis) {
+                    const offset = window.innerWidth > 1024 ? 0 : -70; // header clearance on mobile
+                    lenis.scrollTo(targetSection, {
+                        offset: offset,
+                        duration: 1.2
                     });
                 } else {
-                    window.scrollTo({
-                        top: targetSection.offsetTop - 70, // header clearance height
-                        behavior: 'smooth'
-                    });
+                    // Fallback scroll if Lenis is not active
+                    if (window.innerWidth > 1024 && rightPane) {
+                        rightPane.scrollTo({
+                            top: targetSection.offsetTop,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
                 }
             }
         });
