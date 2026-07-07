@@ -2344,3 +2344,239 @@ textarea.form-input {
     will-change: transform;
     transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.25s ease;
 }
+
+/* -------------------------------------------------------------
+   INTERACTIVE WHITEBOARD / BULLETIN BOARD SECTION
+   ------------------------------------------------------------- */
+.whiteboard-section {
+    background-color: var(--warm-white);
+    background-image: 
+        linear-gradient(rgba(78, 42, 122, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(78, 42, 122, 0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-bottom: var(--border-purple-thin);
+}
+
+.text-purple {
+    color: var(--purple-deep) !important;
+}
+
+.whiteboard-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 3rem;
+    margin-top: 4rem;
+    align-items: start;
+}
+
+.whiteboard-control-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(78, 42, 122, 0.15);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-premium);
+    position: sticky;
+    top: 100px;
+    z-index: 5;
+}
+
+.control-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(78, 42, 122, 0.1);
+    padding-bottom: 0.8rem;
+}
+
+.whiteboard-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-select {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid rgba(78, 42, 122, 0.2);
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: #333333;
+    outline: none;
+    transition: var(--transition-quick);
+    cursor: pointer;
+}
+
+.form-select:focus {
+    border-color: var(--purple-royal);
+    box-shadow: 0 0 10px rgba(78, 42, 122, 0.15);
+}
+
+.color-picker-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.color-radio {
+    cursor: pointer;
+    position: relative;
+    display: block;
+}
+
+.color-radio input {
+    position: absolute;
+    opacity: 0;
+}
+
+.color-dot {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    transition: var(--transition-quick);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.color-dot.color-gold { background-color: var(--gold-bright); }
+.color-dot.color-purple { background-color: var(--purple-royal); }
+.color-dot.color-teal { background-color: #1abc9c; }
+.color-dot.color-crimson { background-color: #e74c3c; }
+
+.color-radio input:checked + .color-dot {
+    border-color: #333333;
+    transform: scale(1.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.whiteboard-canvas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 2rem;
+    align-content: start;
+}
+
+/* Sticky Note Styles */
+.board-note {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 1.5rem;
+    position: relative;
+    box-shadow: 3px 5px 15px rgba(0, 0, 0, 0.06);
+    border-top: 5px solid var(--purple-royal);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: rotate(var(--note-rotation, -1deg));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+.board-note:hover {
+    transform: translateY(-8px) scale(1.02) rotate(0deg);
+    box-shadow: 8px 15px 25px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+}
+
+/* Category Color Variations */
+.board-note.note-gold { border-top-color: var(--gold-bright); }
+.board-note.note-purple { border-top-color: var(--purple-royal); }
+.board-note.note-teal { border-top-color: #1abc9c; }
+.board-note.note-crimson { border-top-color: #e74c3c; }
+
+.board-note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.board-note-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    background-color: var(--purple-light);
+    color: var(--purple-royal);
+}
+
+.board-note.note-gold .board-note-badge {
+    background-color: rgba(212, 175, 55, 0.1);
+    color: var(--gold-dark);
+}
+.board-note.note-teal .board-note-badge {
+    background-color: rgba(26, 188, 156, 0.1);
+    color: #16a085;
+}
+.board-note.note-crimson .board-note-badge {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: #c0392b;
+}
+
+.board-note-delete {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #999999;
+    cursor: pointer;
+    transition: var(--transition-quick);
+    padding: 0 0.2rem;
+}
+
+.board-note-delete:hover {
+    color: #e74c3c;
+    transform: scale(1.2);
+}
+
+.board-note-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--purple-darkest);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+}
+
+.board-note-body {
+    font-size: 0.88rem;
+    color: #555555;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.board-note-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding-top: 0.8rem;
+}
+
+.board-note-date {
+    font-size: 0.72rem;
+    color: #aaaaaa;
+}
+
+/* Responsiveness overrides for whiteboard */
+@media (max-width: 1024px) {
+    .whiteboard-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .whiteboard-control-card {
+        position: relative;
+        top: 0;
+        padding: 2rem;
+    }
+}

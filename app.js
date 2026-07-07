@@ -663,4 +663,188 @@ document.addEventListener('DOMContentLoaded', () => {
         
         animateSparks();
     }
+
+    /* =========================================================
+       11. INTERACTIVE BULLETIN BOARD / WHITEBOARD
+       ========================================================= */
+    const whiteboardForm = document.getElementById('whiteboard-form');
+    const whiteboardCanvas = document.getElementById('whiteboard-canvas');
+
+    const defaultNotes = [
+        {
+            id: 'demo-1',
+            title: 'Grand Annual Soirée',
+            category: 'event',
+            color: 'gold',
+            content: 'The flagship event of our calendar. Date: October 12th. Formal dress code applies. VIP invitations have been dispatched to patrons.',
+            date: 'Jul 7, 2026',
+            rotation: -1.5
+        },
+        {
+            id: 'demo-2',
+            title: 'Inter-House Debate League',
+            category: 'academic',
+            color: 'purple',
+            content: 'Register for Round 1 of the Senior Division. Motion: "Autonomous AI systems should hold legal personhood." Registrations close Friday.',
+            date: 'Jul 6, 2026',
+            rotation: 1.2
+        },
+        {
+            id: 'demo-3',
+            title: 'Robotics Club Launch',
+            category: 'note',
+            color: 'teal',
+            content: 'Student Council suggestion: Setting up a new makerspace/robotics room next semester. We have 14 parent mentors signed up so far!',
+            date: 'Jul 5, 2026',
+            rotation: -0.8
+        },
+        {
+            id: 'demo-4',
+            title: 'Summer Science Fair',
+            category: 'notice',
+            color: 'crimson',
+            content: 'All science project proposals must be submitted to the academic office by August 15th for lab safety validation.',
+            date: 'Jul 4, 2026',
+            rotation: 1.8
+        }
+    ];
+
+    let notes = [];
+
+    // Load notes from LocalStorage or use defaults
+    const loadNotes = () => {
+        const storedNotes = localStorage.getItem('raj_school_bulletin_notes');
+        if (storedNotes) {
+            notes = JSON.parse(storedNotes);
+        } else {
+            notes = [...defaultNotes];
+            saveNotes();
+        }
+        renderNotes();
+    };
+
+    // Save notes to LocalStorage
+    const saveNotes = () => {
+        localStorage.setItem('raj_school_bulletin_notes', JSON.stringify(notes));
+    };
+
+    // Helper to format date
+    const formatDate = (dateObj) => {
+        const options = { month: 'short', day: 'numeric', year: 'numeric' };
+        return dateObj.toLocaleDateString('en-US', options);
+    };
+
+    // Render notes to the canvas
+    const renderNotes = () => {
+        if (!whiteboardCanvas) return;
+        
+        whiteboardCanvas.innerHTML = '';
+        
+        if (notes.length === 0) {
+            whiteboardCanvas.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; color: var(--purple-royal); opacity: 0.7;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5; display: block; margin-left: auto; margin-right: auto;">
+                        <path d="M12 9V14M12 17.01L12.01 16.9989M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600;">No notes pinned currently</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.25rem;">Use the form to pin the first notice to the board.</p>
+                </div>
+            `;
+            return;
+        }
+
+        notes.forEach(note => {
+            const noteEl = document.createElement('div');
+            noteEl.className = `board-note note-${note.color}`;
+            noteEl.style.setProperty('--note-rotation', `${note.rotation}deg`);
+            
+            let categoryText = 'Note';
+            if (note.category === 'notice') categoryText = '📌 Notice';
+            else if (note.category === 'event') categoryText = '📅 Event';
+            else if (note.category === 'academic') categoryText = '📚 Academic';
+            else if (note.category === 'note') categoryText = '📝 Note';
+
+            noteEl.innerHTML = `
+                <div>
+                    <div class="board-note-header">
+                        <span class="board-note-badge">${categoryText}</span>
+                        <button class="board-note-delete" data-id="${note.id}" aria-label="Delete note">&times;</button>
+                    </div>
+                    <h4 class="board-note-title">${escapeHTML(note.title)}</h4>
+                    <p class="board-note-body">${escapeHTML(note.content)}</p>
+                </div>
+                <div class="board-note-footer">
+                    <span class="board-note-date">${note.date}</span>
+                </div>
+            `;
+
+            // Delete action
+            const deleteBtn = noteEl.querySelector('.board-note-delete');
+            deleteBtn.addEventListener('click', (e) => {
+                const idToDelete = e.target.getAttribute('data-id');
+                deleteNote(idToDelete);
+            });
+
+            whiteboardCanvas.appendChild(noteEl);
+        });
+    };
+
+    // Escape HTML helper to prevent XSS
+    function escapeHTML(str) {
+        return str
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    // Delete note
+    const deleteNote = (id) => {
+        notes = notes.filter(n => n.id !== id);
+        saveNotes();
+        renderNotes();
+    };
+
+    // Form Submission
+    if (whiteboardForm) {
+        whiteboardForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const titleInput = document.getElementById('board-note-title');
+            const categoryInput = document.getElementById('board-note-category');
+            const contentInput = document.getElementById('board-note-content');
+            
+            const title = titleInput.value.trim();
+            const category = categoryInput.value;
+            const content = contentInput.value.trim();
+            
+            const colorEl = document.querySelector('input[name="note-color"]:checked');
+            const color = colorEl ? colorEl.value : 'gold';
+
+            // Generate a random rotation between -2 and 2 degrees
+            const rotation = (Math.random() * 4 - 2).toFixed(1);
+            
+            const newNote = {
+                id: 'note-' + Date.now(),
+                title,
+                category,
+                color,
+                content,
+                date: formatDate(new Date()),
+                rotation: parseFloat(rotation)
+            };
+
+            notes.unshift(newNote); // Add to the front
+            saveNotes();
+            renderNotes();
+            
+            whiteboardForm.reset();
+        });
+    }
+
+    // Initialize board
+    if (whiteboardCanvas) {
+        loadNotes();
+    }
 });
