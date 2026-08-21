@@ -599,8 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.style.transform = `translate(0px, 0px) scale(1)`;
         });
     });
-
-    // Floating Gold Sparks Canvas Animation
+    // Floating Lavender Sparks Canvas Animation
     const sparksCanvas = document.getElementById('left-pane-sparks');
     if (sparksCanvas) {
         const ctx = sparksCanvas.getContext('2d');
@@ -641,9 +640,9 @@ document.addEventListener('DOMContentLoaded', () => {
             draw() {
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha})`;
+                ctx.fillStyle = `rgba(184, 170, 230, ${this.alpha})`;
                 ctx.shadowBlur = this.radius * 4;
-                ctx.shadowColor = 'rgba(212, 175, 55, 0.6)';
+                ctx.shadowColor = 'rgba(184, 170, 230, 0.6)';
                 ctx.fill();
             }
         }
@@ -663,7 +662,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         animateSparks();
     }
-
     /* =========================================================
        11. INTERACTIVE BULLETIN BOARD / WHITEBOARD
        ========================================================= */
